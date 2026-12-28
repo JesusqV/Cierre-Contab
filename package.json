@@ -8,12 +8,15 @@
     "build": "vite build",
     "start": "node server/index.js",
     "dev": "node server/index.js",
-    "dev:client": "vite --host 0.0.0.0"
+    "dev:client": "vite --host 0.0.0.0",
+    "worker:build": "esbuild worker/worker.js --bundle --format=esm --platform=browser --target=es2022 --outfile=worker/dist/worker.js --define:process.env.NODE_ENV='\"production\"'",
+    "worker:dev": "wrangler dev --port 8787 --ip 127.0.0.1 --local"
   },
   "dependencies": {
     "express": "^4.21.2",
     "lucide-react": "^0.468.0",
     "nodemailer": "^11.4.1",
+    "pdf-lib": "^1.17.1",
     "pdfkit": "^0.16.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -21,6 +24,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^6.0.7"
+    "vite": "^6.0.7",
+    "wrangler": "^4.177.0"
   }
 }

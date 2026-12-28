@@ -7,3 +7,7 @@ data/*.tmp
 .tmp-test
 server.pid
 *.zip
+.wrangler
+worker/dist
+.dev.vars
+.freebuff-sites-id

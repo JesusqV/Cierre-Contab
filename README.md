@@ -44,9 +44,26 @@ Sin esas variables, la opción "Por correo" aparece deshabilitada y los códigos
 
 Todo vive en `data/app-data.json`. Incluye contraseñas cifradas (scrypt), sesiones y libros. No subas ese archivo a GitHub; ya está en `.gitignore`. Si lo borras, se vuelve a crear con los datos de ejemplo.
 
-## Publicar la app
+## Versión publicada (Cloudflare Workers + D1)
 
-GitHub guarda el código, pero **GitHub Pages no ejecuta este servidor**. Para un enlace público permanente hace falta un hosting de Node.js con disco persistente (para conservar `data/app-data.json`), por ejemplo Render, Railway o Fly.io. Configura:
+La app también corre sin servidor propio en Freebuff Sites. Enlace público:
+
+**https://cierre-contable-peru-iegux4.freebuff.site**
+
+- `worker/` contiene la API para Workers (`worker.js`), la capa de datos D1 (`store.js`) y los PDF con `pdf-lib` (`pdf.js`).
+- Los datos de cada cuenta se guardan en la base D1 (enlace `DB`) y la interfaz se sirve desde `dist/`.
+- `wrangler.toml` permite probar en local con `npm run worker:dev` (puerto 8787). `freebuff-site.json` es el manifiesto de publicación.
+- En esta versión la recuperación por correo no está disponible: se usan los 10 códigos de recuperación.
+
+```bash
+npm run build
+npm run worker:build
+npm run worker:dev
+```
+
+## Publicar la app en otros servicios
+
+GitHub guarda el código, pero **GitHub Pages no ejecuta este servidor**. Para publicar la versión Node.js hace falta un hosting con disco persistente (para conservar `data/app-data.json`), por ejemplo Render, Railway o Fly.io. Configura:
 
 - Build: `npm install && npm run build`
 - Inicio: `npm start`
