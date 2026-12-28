@@ -1,5 +1,7 @@
 # Cierre · Contabilidad para Perú
 
+**App publicada:** https://cierre-contable-peru-iegux4.freebuff.site (cuenta de ejemplo: `demo@cierre.pe` / `demo1234`).
+
 Libro contable para Perú: facturas electrónicas (PDF y XML UBL 2.1), recibos por honorarios, gastos e IGV. Cada usuario crea su cuenta y tiene su propio libro guardado.
 
 ## Cómo funciona
